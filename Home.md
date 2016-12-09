@@ -42,15 +42,13 @@ Game to show off sophistication in a small (message-driven) codebase.
 
 ## Sequencer
 
-Release the sequencer. This allows message-driven systems to be run across multiple hosts.
-
-With this, we will get low-effort fault-tolerance.
+Release the sequencer. This will allows message-driven applications to be run in multiple processes.
 
 ## Infra
 
-Easy means to roll this stuff out to cloud hosts.
+Easile roll stuff out to cloud hosts. This will allows message-driven applications to be run in multiple processes.
 
-By here, you could throw up an altcoin exchange in an afternoon.
+By this point, you can go from nothing to a live altcoin exchange in an afternoon.
 
 ## More spins
 
