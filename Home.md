@@ -30,10 +30,6 @@ See [[https://github.com/cratuki/solent/issues]]
 
 Generic client-server protocol. Will fill a similar role to SOUP (https://www.nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/soupbintcp.pdf) but be properly bidirectional, simpler and useful for a broader range of tasks.
 
-## Sequencer
-
-Release a sequencer that allows message-driven systems to be run across multiple hosts.
-
 ## Terminal
 
 Thick client. Allow nearcast-driven applications to show a functional terminal.
@@ -48,3 +44,16 @@ something that required a modification to the definition of cgrid and keyboard s
 
 Oled layout Some high-end laptops now come with an OLED screen. In this screen, black background is achieved by unpowered pixels. Run python -m solent.draft.oled_ui_demo to see a mock frame layout system.
 
+## Sequencer
+
+Release the sequencer. This allows message-driven systems to be run across multiple hosts.
+
+## More spins
+
+Webserver, FIX server, Interface Script server, Message Report server.
+
+## Infra
+
+Easy means to roll this stuff out to cloud hosts.
+
+By here, you could throw up an altcoin exchange in an afternoon.
