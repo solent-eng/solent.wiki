@@ -12,8 +12,8 @@ when they really are just moving the single point of failure somewhere
 else." (http://www.josh.com/notes/island-ecn-10th-birthday/).
 
 You can see an example of a system defined in terms of messages in
-solent.gruel.server. This is a network server which has been implemented using
-the engine.
+solent.draft.gruel_server_sandbox. This is a network server which has been
+implemented using the engine.
 
 A good starting point is solent.eng.scenarios. This shows the engine being
 applied to different purposes: tcp servers, tcp sockets, broadcast publishers
