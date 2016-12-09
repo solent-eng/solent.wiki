@@ -48,12 +48,14 @@ Oled layout Some high-end laptops now come with an OLED screen. In this screen, 
 
 Release the sequencer. This allows message-driven systems to be run across multiple hosts.
 
-## More spins
-
-Webserver, FIX server, Interface Script server, Message Report server.
+With this, we will get low-effort fault-tolerance.
 
 ## Infra
 
 Easy means to roll this stuff out to cloud hosts.
 
 By here, you could throw up an altcoin exchange in an afternoon.
+
+## More spins
+
+Webserver, FIX server, Interface Script server, Message Report server.
