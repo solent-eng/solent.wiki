@@ -1,8 +1,15 @@
 # Overview
 
 Solent's central idea is we should define systems in terms of message
-broadcasts. This model echoes the work of Josh Levine
-(http://www.josh.com/notes/island-ecn-10th-birthday/). Levine writes, "The fault tolerance came from the fact there were always (at least) two copies of this program in different places on physically separate networks. If one machine (or network, or data center) died, you'd just promote the other one and everything would continue on from where it left off. I am a big fan of this shared-nothing strategy and am shocked at how many systems in the world say they are fault tolerant when they really are just moving the single point of failure somewhere else."
+broadcasts. This model echoes the work of Josh Levine, who says of his
+Island platform "The fault tolerance came from the fact there were always
+(at least) two copies of this program in different places on physically
+separate networks. If one machine (or network, or data center) died,
+you'd just promote the other one and everything would continue on from
+where it left off. I am a big fan of this shared-nothing strategy and
+am shocked at how many systems in the world say they are fault tolerant
+when they really are just moving the single point of failure somewhere
+else." (http://www.josh.com/notes/island-ecn-10th-birthday/).
 
 You can see an example of a system defined in terms of messages in
 solent.gruel.server. This is a network server which has been implemented using
