@@ -8,7 +8,7 @@ Our experience is that broadcast messaging can be used as a fundamental building
 
 The foundation for a broadcast software tradition is a concurrency engine. The primary features of this (solent.eng) are now done, there is still work to be done to improve testing functionality.
 
-Solent is not intended to be a python library so much as a sequencer architecture, which happens to currently be written in python3. As the system scales, we may hit bottlenecks with python. From where we are now, it would be a fast port to C++ or Rust or Ada or Golang or Haskell. Whereas if we had used python asyncio that would be less clear. We'd have disappeared into the python ecosystem.
+Solent is not intended to be a python library so much as a sequencer architecture, which happens to currently be written in python3. As the system scales, we may hit bottlenecks with python. From where we are now, it would be a fast port to C++ or Rust or Ada or Haskell. Whereas if we had used python asyncio (or golang concurrency) that would be less clear. We'd have disappeared into the ways of an existing language and its ecosystem.
 
 ## What is happening with the reordering of socket instructions?
 
@@ -25,3 +25,9 @@ Explanation: part of the cleanup code for TCP client sockets runs late in the ev
 ## Why do you have spin and cog? Would it not be simpler to build functionality in the application cog?
 
 Consider if you built a HTTP Server. You would want to write this code, and then use it in several applications. For this reason, we'd probably create spin_http_server. Then when you had an application that needed it, you would create a cog that acted as a bridge between the nearcast schema of that application and the api of the spin_http_server. If you put all the business logic in the outer cog directly you would not be able to share the code across multiple codebases.
+
+## Why does at_turn receive a variable activity?
+
+This is part of a mechanism to stop the system running at full pace against a CPU. If you're on a laptop, that runs through your battery fast. So. Whenever we do activity in an at_turn function, we mark the activity object. This indicates that there is stuff going on. When the event loop sees that there is no activity happening, it lets the call to select() have a non-zero timeout. This mechanism prevents the CPU from spinning, whilst still keeping things responsive when there is work to be done.
+
+If you are having trouble with activity (e.g. CPU is spinning) you can tell the engine to log activity. Use engine.debug_eloop_on().
