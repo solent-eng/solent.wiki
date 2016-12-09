@@ -58,4 +58,4 @@ Webserver, FIX server, FIX client, Interface Script server, Message Report serve
 
 Compare cpython vs pypy.
 
-Implement engine in C and offer wrappers (think of pickle and cPickle).
+Profile codebase. C ports of key modules (think of pickle and cPickle).
