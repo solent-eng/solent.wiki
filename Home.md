@@ -24,37 +24,27 @@ Building a demonstration that shows off the platform
 See [[https://github.com/cratuki/solent/issues]]
 
 
-# Future Directions
+# Coming soon
 
-## concurrency
+## Gruel
 
-Import more broadcast systems inspired by the Island model.
+Generic client-server protocol. Will fill a similar role to SOUP (https://www.nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/soupbintcp.pdf) but be properly bidirectional, simpler and useful for a broader range of tasks.
 
-## thin-client term
+## Sequencer
 
-Create a bundle of term+gruel that can be a generic interface to applications.
+Release a sequencer that allows message-driven systems to be run across multiple hosts.
 
-## web version of the thin client
+## Terminal
 
-Ability to use the thin-client through a web browser, with no code installed
+Thick client. Allow nearcast-driven applications to show a functional terminal.
+
+Thin-client. Create a bundle of term+gruel that can be a generic interface to applications.
+
+Web version of the terminal: ability to use the thin-client through a web browser, with no code installed
 locally.
 
-## touch interface version of term
+Touch version of the terminal. The challenge here is to flesh out a single touchable text widget, probably
+something that required a modification to the definition of cgrid and keyboard stream. (i.e. the cgrid would populate keyboard stream in response to activity). With a single well-defined structure here, the rest becomes a simple matter of implementation.
 
-Consider this: if the client could function as a touch interface or
-keyboard-driven interface with no extra work required from the application
-developer.
-
-The challenge here is to flesh out a single touchable text widget, probably
-something that required a modification to the definition of cgrid and keyboard
-stream. (i.e. the cgrid would populate keyboard stream in response to
-activity). With a single well-defined structure here, the rest becomes a
-simple matter of implementation.
-
-## oled-oriented layout
-
-Some high-end laptops now come with an OLED screen. In this screen, black
-background is achieved by unpowered pixels.
-
-Run python -m solent.draft.oled_ui_demo to see a mock frame layout system.
+Oled layout Some high-end laptops now come with an OLED screen. In this screen, black background is achieved by unpowered pixels. Run python -m solent.draft.oled_ui_demo to see a mock frame layout system.
 
