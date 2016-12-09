@@ -19,7 +19,7 @@ Building a demonstration that shows off the platform
 See [[https://github.com/cratuki/solent/issues]]
 
 
-# Coming soon
+# Coming
 
 ## Gruel
 
