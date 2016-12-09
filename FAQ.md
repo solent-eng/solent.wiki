@@ -12,8 +12,6 @@ The foundation for a broadcast software tradition is a concurrency engine. The p
 
 Solent is not intended to be a python library so much as a sequencer architecture, which happens to currently be written in python3. As the system scales, we may hit bottlenecks with python. From where we are now, it would be a fast port to C or Ada or Haskell. Whereas if we had used python asyncio that would be less clear. We'd have disappeared into the ways of an existing language and its ecosystem.
 
-The author thinks that this approach also happens to be easier to learn than twisted or asyncio for network programming, but that's just his, like, you know, opinion.
-
 ## What about curio?
 
 Callback spaghetti is uncool. Curio is a project with some momentum that has found a way to do concurrency with no callbacks by using coroutines. https://github.com/dabeaz/curio
