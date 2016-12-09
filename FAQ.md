@@ -6,15 +6,19 @@ The novelty of solent is in its aggressive use of broadcast messaging. Some read
 
 Our experience is that broadcast messaging can be used as a fundamental building block of software, and that the results are maintainable systems that scale effortlessly. This is a contrast to point-to-point messaging traditions such as functional programming and object-oriented programming.
 
-The foundation for a broadcast software tradition is a solid network engine. So far, that has been the project's focus. There's more coming. But not to the engine. Solent.eng feels feature-complete now.
+The foundation for a broadcast software tradition is a concurrency engine. The primary features of this (solent.eng) are now done, there is still work to be done to improve testing functionality.
 
 ## What is happening with the reordering of socket instructions?
 
-You might have code that does this:
+Here is a scenario.
+
+There is some code that does this:
 * Closes a tcp client socket
 * Opens a tcp server
 
-But in the logs, you will see messages about these actions in the opposite order. The reason for this is that some of the cleanup code for a TCP client socket is triggered at the end of each event loop.
+But then the logs talk about the client socket closing after the tcp server has been opened.
+
+Explanation: part of the cleanup code for TCP client sockets runs late in the event loop logic. You might be concerned that this creates room for the client to squeeze packets through. Do not worry about this, it does not.
 
 ## Why do you have spin and cog? Would it not be simpler to build functionality in the application cog?
 
