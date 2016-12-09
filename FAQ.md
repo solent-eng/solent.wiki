@@ -27,7 +27,11 @@ This feels like the moment to reiterate the advantage of message broadcasts: it 
 
 ## Implementation queries
 
-## Why do you have spin and cog? Would it not be simpler to build functionality in the application cog?
+### Why are things prefixed with _new?
+
+This system is designed to be easily ported in future to a language with manual garbage collection. C is the obvious candidate. The naming is done with this in mind.
+
+### Why do you have spin and cog? Would it not be simpler to build functionality in the application cog?
 
 Consider if you built a HTTP Server. You would want to write this code, and then use it in several applications. For this reason, we'd probably create spin_http_server. Then when you had an application that needed it, you would create a cog that acted as a bridge between the nearcast schema of that application and the api of the spin_http_server. If you put all the business logic in the outer cog directly you would not be able to share the code across multiple codebases.
 
