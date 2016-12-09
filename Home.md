@@ -23,6 +23,9 @@ The solent.term package allows a developer to create a simple console that can
 accept keystrokes and display a grid of characters. It targets major desktops
 and unix tty, without external dependencies.
 
+# Codebase
+
+https://github.com/cratuki/solent
 
 # Current focus
 
