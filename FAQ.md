@@ -6,7 +6,7 @@ The novelty of solent is in its aggressive use of broadcast messaging. Some read
 
 Our experience is that broadcast messaging can be used as a fundamental building block of software, and that the results are maintainable systems that scale effortlessly. This is a contrast to point-to-point messaging traditions such as functional programming and object-oriented programming.
 
-The foundation for a broadcast software tradition is a solid network engine. So far, that has been the project's focus. There's more coming. We do not expect the solent engine to evolve into a feature-focused system. There's room to add kind of non-network IPC. But apart from that, what is there now is feature complete.
+The foundation for a broadcast software tradition is a solid network engine. So far, that has been the project's focus. There's more coming. But not to the engine. Solent.eng feels feature-complete now.
 
 ## What is happening with the reordering of socket instructions?
 
