@@ -1,6 +1,8 @@
 # Frequently Asked Questions
 
-## Why does this project exist? Why not use twisted or the python3 async stuff?
+## Project scope
+
+### Why does this project exist? Why not use twisted or the python3 async stuff?
 
 The novelty of solent is about building systems from message broadcasts.
 
@@ -12,7 +14,7 @@ The foundation for a broadcast software tradition is a concurrency engine. The p
 
 Solent is not intended to be a python library so much as a sequencer architecture, which happens to currently be written in python3. As the system scales, we may hit bottlenecks with python. From where we are now, it would be a fast port to C or Ada or Haskell. Whereas if we had used python asyncio that would be less clear. We'd have disappeared into the ways of an existing language and its ecosystem.
 
-## What about curio?
+### What about curio?
 
 Callback spaghetti is uncool. Curio is a project with some momentum that has found a way to do concurrency with no callbacks by using coroutines. https://github.com/dabeaz/curio
 
@@ -22,7 +24,10 @@ Solent avoids callback-spaghetti through another route: message broadcasts. (The
 
 This feels like the moment to reiterate the advantage of message broadcasts: it works for small apps, but scales to vast apps. You can create an app on your laptop in a single process using nearcasting. Then you can scale it out by rehousing the same logical units to a broadcast group on separate CPUs, on a host in the next rack, or in another datacentre.
 
-## What is happening with the reordering of socket instructions?
+
+## Implementation queries
+
+### What is happening with the reordering of socket instructions?
 
 Here is a scenario.
 
@@ -38,7 +43,7 @@ Explanation: part of the cleanup code for TCP client sockets runs late in the ev
 
 Consider if you built a HTTP Server. You would want to write this code, and then use it in several applications. For this reason, we'd probably create spin_http_server. Then when you had an application that needed it, you would create a cog that acted as a bridge between the nearcast schema of that application and the api of the spin_http_server. If you put all the business logic in the outer cog directly you would not be able to share the code across multiple codebases.
 
-## Why does at_turn receive a variable activity?
+### Why does at_turn receive a variable activity?
 
 This is part of a mechanism to stop the system running at full pace against a CPU. If you're on a laptop, that runs through your battery fast. So. Whenever we do activity in an at_turn function, we mark the activity object. This indicates that there is stuff going on. When the event loop sees that there is no activity happening, it lets the call to select() have a non-zero timeout. This mechanism prevents the CPU from spinning, whilst still keeping things responsive when there is work to be done.
 
