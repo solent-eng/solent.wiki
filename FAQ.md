@@ -18,9 +18,9 @@ Callback spaghetti is uncool. Curio is a project with some momentum that has fou
 
 So, curio is cool.
 
-Solent avoids callback-spaghetti through another route: message broadcasts. There are some trivial callbacks required to use the engine. But no spaghetti in site.
+Solent avoids callback-spaghetti through another route: message broadcasts. (The engine does use callbacks to ping the application. But it's never necessary to chain callbacks. Hence, no spaghetti.)
 
-This feels like a moment to reiterate the advantage of message broadcasts: it works for small apps, but scales to vast apps. You can create an app on your laptop in a single process using nearcasting. Then you can scale it out by rehousing the same logical units to a broadcast group on separate CPUs, on a host in the next rack, or in another datacentre.
+This feels like the moment to reiterate the advantage of message broadcasts: it works for small apps, but scales to vast apps. You can create an app on your laptop in a single process using nearcasting. Then you can scale it out by rehousing the same logical units to a broadcast group on separate CPUs, on a host in the next rack, or in another datacentre.
 
 ## What is happening with the reordering of socket instructions?
 
