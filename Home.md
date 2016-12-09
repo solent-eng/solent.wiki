@@ -65,7 +65,7 @@ By here, you could throw up an altcoin exchange in an afternoon.
 
 ## More spins
 
-Webserver, FIX server, Interface Script server, Message Report server.
+Webserver, FIX server, FIX client, Interface Script server, Message Report server.
 
 ## Speed
 
