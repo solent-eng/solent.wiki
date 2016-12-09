@@ -8,6 +8,8 @@ Our experience is that broadcast messaging can be used as a fundamental building
 
 The foundation for a broadcast software tradition is a concurrency engine. The primary features of this (solent.eng) are now done, there is still work to be done to improve testing functionality.
 
+Solent is not intended to be a python library so much as a sequencer architecture, which happens to currently be written in python3. As the system scales, we may hit bottlenecks with python. From where we are now, it would be a fast port to C++ or Rust or Ada or Golang or Haskell. Whereas if we had used python asyncio that would be less clear. We'd have disappeared into the python ecosystem.
+
 ## What is happening with the reordering of socket instructions?
 
 Here is a scenario.
