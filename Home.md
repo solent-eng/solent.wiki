@@ -2,9 +2,11 @@
 
 Solent's central idea is we should define systems in terms of message broadcasts. The idea is derived from Josh Levine's Island system (http://www.josh.com/notes/island-ecn-10th-birthday/). He wrote of it, "The fault tolerance came from the fact there were always (at least) two copies of this program in different places on physically separate networks. If one machine (or network, or data center) died, you'd just promote the other one and everything would continue on from where it left off. I am a big fan of this shared-nothing strategy and am shocked at how many systems in the world say they are fault tolerant when they really are just moving the single point of failure somewhere else.".
 
-You can see an example of a system defined in terms of messages in gruel_server_sandbox.py (in solent/draft). This is a network server which has been implemented using the engine.
+We're working towards this model of message-driven systems.
 
-A good starting point is solent.eng.scenarios. This shows the engine being applied to different purposes: tcp servers, tcp sockets, broadcast publishers and listeners, and composites of these.
+The first step has been to build a concurrency engine. This is done. A good starting point for understanding this: solent.eng.scenarios. Here you can see the engine being used to meet a vartiety of needs: tcp servers, tcp sockets, broadcast publishers and listeners, and composites of these.
+
+You can see an example of a system defined in terms of messages in gruel_server_sandbox.py (in solent/draft). This is a network server which has been implemented using the engine.
 
 The solent.term package allows a developer to create a simple console that can accept keystrokes and display a grid of characters. It targets major desktops and unix tty, without external dependencies.
 
