@@ -16,8 +16,6 @@ https://github.com/cratuki/solent
 
 Building a demonstration that shows off the platform
 
-See [[https://github.com/cratuki/solent/issues]]
-
 
 # Coming
 
